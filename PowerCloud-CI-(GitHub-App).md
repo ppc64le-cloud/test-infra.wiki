@@ -24,5 +24,6 @@ The events from repo reach the hook of underlying prow infrastructure. Hook is a
 * Issue comment: Needed for the event of comment on PR such as “retest” or “test all” for subsequently triggering the presubmit jobs.
 * Pull request: Needed for receiving an event of PR creation or merge.
 
-Below is the screenshot of Permissions that the App seeks for:
+**Below is the screenshot of Permissions that the App seeks for:**
 
+![](https://github.com/Rajalakshmi-Girish/test-infra/blob/master/PowerCloudCI%20Permissions.png)
