@@ -7,7 +7,7 @@ The events from repo reach the hook of underlying prow infrastructure. Hook is a
 
 **Public link:** https://github.com/apps/powercloud-ci
 
-**Webhook URL:** https://prow.ppc64le-cloud.org/
+**Prow Dashboard to view Jobs:** https://prow.ppc64le-cloud.org/
 
 ## **Permissions (and justifications):**
 #### Read access:
