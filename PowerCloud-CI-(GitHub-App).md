@@ -7,7 +7,7 @@ The events from repo reach the hook of underlying prow infrastructure. Hook is a
 
 **Public link:** https://github.com/apps/powercloud-ci
 
-**Webhook URL:** https://prow.ppc64le-cloud.org/hook2
+**Webhook URL:** https://prow.ppc64le-cloud.org/
 
 ## **Permissions (and justifications):**
 #### Read access:
@@ -23,3 +23,6 @@ The events from repo reach the hook of underlying prow infrastructure. Hook is a
 ## **Events subscribed:**
 * Issue comment: Needed for the event of comment on PR such as “retest” or “test all” for subsequently triggering the presubmit jobs.
 * Pull request: Needed for receiving an event of PR creation or merge.
+
+Below is the screenshot of Permissions that the App seeks for:
+
