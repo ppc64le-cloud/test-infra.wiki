@@ -26,4 +26,4 @@ The events from repo reach the hook of underlying prow infrastructure. Hook is a
 
 **Below is the screenshot of Permissions that the App seeks for:**
 
-![](https://github.com/Rajalakshmi-Girish/test-infra/blob/master/PowerCloudCI%20Permissions.png)
+![](https://github.com/ppc64le-cloud/test-infra/blob/master/screenshots/PowerCloudCI%20App%20Permissions.png)
