@@ -1,7 +1,9 @@
 # Step 1: Prepare Kubernetes Servers(create vm’s and update o/s)
 * Create 3 VMs on PowerVS (16GB Ram, 4 vCPUs) with centos-84
 * Login to all servers and update the OS.
-`sudo yum -y update && sudo systemctl reboot`
+```
+sudo yum -y update && sudo systemctl reboot
+```
 
 # Step 2: Install kubelet, kubeadm and kubectl
 * Add Kubernetes repository for CentOS to all servers.
