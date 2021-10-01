@@ -43,7 +43,7 @@ net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
 
-sudo sysctl –system
+sudo sysctl --system
 ```
 # Step 4: Install Container runtime (Docker, ContainerD)
 ### Installing Docker runtime
@@ -51,7 +51,7 @@ sudo sysctl –system
 ```
 sudo yum install -y yum-utils device-mapper-persistent-data lvm2 tc
 sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-sudo yum update -y && yum install docker-ce docker-ce-cli containerd.io
+sudo yum install docker-ce docker-ce-cli
 ```
 * Create required directories
 ```
