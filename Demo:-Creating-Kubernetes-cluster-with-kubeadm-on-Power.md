@@ -49,7 +49,7 @@ sudo sysctl –system
 ### Installing Docker runtime
 * Install packages
 ```
-sudo yum install -y yum-utils device-mapper-persistent-data lvm2
+sudo yum install -y yum-utils device-mapper-persistent-data lvm2 tc
 sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 sudo yum update -y && yum install docker-ce docker-ce-cli containerd.io
 ```
@@ -106,11 +106,6 @@ bridge                151336  2 br_netfilter,ebtable_broute
 ```
 sudo systemctl enable kubelet
 ```
-* Set cluster endpoint DNS name or add record to /etc/hosts file.
-```
-sudo vim /etc/hosts
-172.29.20.5 k8s-cluster.demoforinfor.com
-```
 * Create cluster
 ```
 sudo kubeadm init \
@@ -132,11 +127,6 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 `kubectl get nodes -o wide`
 
 # Step 8: Add worker nodes
-* If endpoint address is not in DNS, add record to /etc/hosts.
-```
-sudo vim /etc/hosts
-172.29.20.5 k8s-cluster.demoforinfor.com
-```
 * The join command that was given is used to add a worker node to the cluster. Below is the example:
 ```
 kubeadm join k8s-cluster.computingforgeeks.com:6443 \
@@ -145,3 +135,7 @@ kubeadm join k8s-cluster.computingforgeeks.com:6443 \
 ```
 # Step 9: Deploy application on cluster
 # Step 10: Install Kubernetes Dashboard (Optional)
+```
+wget https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended.yaml -O kubernetes-dashboard-deployment.yml
+kubectl apply -f kubernetes-dashboard-deployment.yml
+```
