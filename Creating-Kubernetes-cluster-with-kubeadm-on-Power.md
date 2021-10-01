@@ -108,9 +108,7 @@ sudo systemctl enable kubelet
 ```
 * Create cluster
 ```
-sudo kubeadm init \
-  --pod-network-cidr=192.168.0.0/16 \
-  --control-plane-endpoint=k8s-cluster.demoforinfor.com
+sudo kubeadm init
 ```
 * Configure kubectl
 ```
@@ -129,11 +127,59 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 # Step 8: Add worker nodes
 * The join command that was given is used to add a worker node to the cluster. Below is the example:
 ```
-kubeadm join k8s-cluster.computingforgeeks.com:6443 \
-  --token zoy8cq.6v349sx9ass8dzyj \
-  --discovery-token-ca-cert-hash sha256:14a6e33ca8dc9998f984150bc8780ddf0c3ff9cf6a3848f49825e53ef1374e24
+kubeadm join 9.115.99.4:6443 --token 9t6qvh.yg820g6bwyio2t4c \
+        --discovery-token-ca-cert-hash sha256:f3d6c8f73418838400e5c2fb8db13af009d33f013b17f92ec31d25badb7ca97f
 ```
 # Step 9: Deploy application on cluster
+**Example with Nginx**
+> `nginx-deployment.yaml`
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-hello-world
+  labels:
+    app: nginx-hello-world
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-hello-world
+  template:
+    metadata:
+      labels:
+        app: nginx-hello-world
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+      terminationGracePeriodSeconds: 5
+      serviceAccountName: default
+```
+> `nginx-service.yaml`
+```
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: nginx-hello-world
+  name: nginx-hello-world
+spec:
+  ports:
+  - name: http
+    port: 8080
+    nodePort: 31704
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: nginx-hello-world
+  type: NodePort
+```
+```
+kubectl apply -f nginx-deployment.yaml
+kubectl apply -f nginx-service.yaml
+```
+
 # Step 10: Install Kubernetes Dashboard (Optional)
 ```
 wget https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended.yaml -O kubernetes-dashboard-deployment.yml
