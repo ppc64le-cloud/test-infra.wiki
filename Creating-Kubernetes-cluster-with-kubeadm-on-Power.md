@@ -178,10 +178,20 @@ spec:
 ```
 kubectl apply -f nginx-deployment.yaml
 kubectl apply -f nginx-service.yaml
+curl https://<EXTERNAL-IP>:<NODE-PORT> -k
 ```
-
 # Step 10: Install Kubernetes Dashboard (Optional)
 ```
 wget https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended.yaml -O kubernetes-dashboard-deployment.yml
 kubectl apply -f kubernetes-dashboard-deployment.yml
 ```
+* Get admin token to log in Dashboard
+```
+kubectl create serviceaccount cluster-admin-dashboard-sa
+kubectl create clusterrolebinding cluster-admin-dashboard-sa \
+>   --clusterrole=cluster-admin \
+>   --serviceaccount=default:cluster-admin-dashboard-sa
+kubectl get secret | grep cluster-admin-dashboard-sa
+kubectl describe secret <name_of_above_secret>
+```
+
