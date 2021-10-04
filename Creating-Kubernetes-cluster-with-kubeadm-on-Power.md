@@ -1,12 +1,17 @@
+Note: Considering Centos as the underlying OS on servers
 # Step 1: Prepare Kubernetes Servers(create vm’s and update o/s)
-* Create 3 VMs on PowerVS (16GB Ram, 4 vCPUs) with centos-84
+* The minimal server requirements for the servers used in the cluster are:
+> * 2 GiB or more of RAM per machine–any less leaves little room for your apps.
+> * At least 2 CPUs on the machine that you use as a control-plane node.
+> * Full network connectivity among all machines in the cluster – Can be private or public
 * Login to all servers and update the OS.
 ```
 sudo yum -y update && sudo systemctl reboot
 ```
 
 # Step 2: Install kubelet, kubeadm and kubectl
-* Add Kubernetes repository for CentOS to all servers.
+>(To be done on all servers)
+* Add Kubernetes repository for CentOS
 ```
 sudo tee /etc/yum.repos.d/kubernetes.repo<<EOF
 [kubernetes]
@@ -22,7 +27,9 @@ EOF
 > `sudo yum -y install epel-release vim git curl wget kubelet kubeadm kubectl --disableexcludes=Kubernetes`
 * Confirm installation by checking the version of kubectl
 > `$ kubectl version --client`
+
 # Step 3: Disable SELinux and Swap
+>(To be done on all servers)
 * If you have SELinux in enforcing mode, turn it off or use Permissive mode.
 ```
 sudo setenforce 0
@@ -46,6 +53,7 @@ EOF
 sudo sysctl --system
 ```
 # Step 4: Install Container runtime (Docker, ContainerD)
+>(To be done on all servers)
 ### Installing Docker runtime
 * Install packages
 ```
@@ -82,6 +90,7 @@ sudo systemctl enable docker
 ```
 
 # Step 5: Configure Firewall
+>(To be done on all servers)
 * Master Server ports:
 ```
 sudo firewall-cmd --add-port={6443,2379-2380,10250,10251,10252,5473,179,5473}/tcp --permanent
@@ -96,6 +105,7 @@ sudo firewall-cmd --reload
 ```
 
 # Step 6: Initialize your control-plane node
+>(To be done on master node)
 * Login to the server to be used as master and make sure that the br_netfilter module is loaded:
 ```
 $ lsmod | grep br_netfilter
@@ -118,13 +128,15 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
 # Step 7: Install network plugin (Calico)
-`kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml`
+>(To be done on master node)
+* `kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml`
 * Confirm that all the pods are running
 `kubectl get pods --all-namespaces`
 * Confirm master node is ready
 `kubectl get nodes -o wide`
 
 # Step 8: Add worker nodes
+>(To be done on worker nodes)
 * The join command that was given is used to add a worker node to the cluster. Below is the example:
 ```
 kubeadm join 9.115.99.4:6443 --token 9t6qvh.yg820g6bwyio2t4c \
@@ -194,4 +206,4 @@ kubectl create clusterrolebinding cluster-admin-dashboard-sa \
 kubectl get secret | grep cluster-admin-dashboard-sa
 kubectl describe secret <name_of_above_secret>
 ```
-
+_Reference:_ https://computingforgeeks.com/install-kubernetes-cluster-on-centos-with-kubeadm/
