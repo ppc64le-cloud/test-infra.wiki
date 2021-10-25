@@ -190,7 +190,7 @@ spec:
 ```
 kubectl apply -f nginx-deployment.yaml
 kubectl apply -f nginx-service.yaml
-curl https://<EXTERNAL-IP>:<NODE-PORT> -k
+curl http://<EXTERNAL-IP>:<NODE-PORT> -k
 ```
 # Step 10: Install Kubernetes Dashboard (Optional)
 ```
