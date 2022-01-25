@@ -52,41 +52,49 @@ EOF
 
 sudo sysctl --system
 ```
-# Step 4: Install Container runtime (Docker, ContainerD)
+# Step 4: Install Container runtime - Containerd
 >(To be done on all servers)
-### Installing Docker runtime
-* Install packages
+### Installing Containerd runtime
+* Configure persistent loading of modules
 ```
-sudo yum install -y yum-utils device-mapper-persistent-data lvm2 tc
-sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-sudo yum install docker-ce docker-ce-cli
-```
-* Create required directories
-```
-sudo mkdir /etc/docker
-sudo mkdir -p /etc/systemd/system/docker.service.d
-```
-* Create daemon json config file
-```
-sudo tee /etc/docker/daemon.json <<EOF
-{
-  "exec-opts": ["native.cgroupdriver=systemd"],
-  "log-driver": "json-file",
-  "log-opts": {
-    "max-size": "100m"
-  },
-  "storage-driver": "overlay2",
-  "storage-opts": [
-    "overlay2.override_kernel_check=true"
-  ]
-}
+sudo tee /etc/modules-load.d/containerd.conf <<EOF
+overlay
+br_netfilter
 EOF
 ```
-* Start and enable Services
+* Install required packages
 ```
-sudo systemctl daemon-reload 
-sudo systemctl restart docker
-sudo systemctl enable docker
+sudo yum install -y yum-utils device-mapper-persistent-data lvm2
+```
+* Add Docker repo
+```
+sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+```
+* Install containerd
+```
+sudo yum install -y containerd.io
+```
+* Configure containerd and start service
+```
+sudo mkdir -p /etc/containerd
+sudo containerd config default > /etc/containerd/config.toml
+```
+* restart containerd
+```
+sudo systemctl restart containerd
+sudo systemctl enable containerd
+```
+* Using the systemd cgroup driver
+To use the systemd cgroup driver in /etc/containerd/config.toml with runc, set
+```
+[plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc]
+  ...
+  [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
+    SystemdCgroup = true
+```
+If you apply this change make sure to restart containerd again:
+```
+sudo systemctl restart containerd
 ```
 
 # Step 5: Configure Firewall
