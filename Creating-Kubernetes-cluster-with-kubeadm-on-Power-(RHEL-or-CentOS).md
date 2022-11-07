@@ -216,4 +216,3 @@ kubectl describe secret <name_of_above_secret>
 ```
 _Reference:_
 - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/
-- https://computingforgeeks.com/install-kubernetes-cluster-on-centos-with-kubeadm/
