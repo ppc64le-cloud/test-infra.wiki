@@ -24,7 +24,7 @@ gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cl
 EOF
 ```
 * Install the required packages
-> `sudo yum -y install epel-release vim git curl wget kubelet kubeadm kubectl --disableexcludes=Kubernetes`
+> `sudo yum -y install epel-release git curl wget kubelet kubeadm kubectl --disableexcludes=Kubernetes`
 * Confirm installation by checking the version of kubectl
 > `$ kubectl version --client`
 
