@@ -150,7 +150,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 kubeadm join 9.115.99.4:6443 --token 9t6qvh.yg820g6bwyio2t4c \
         --discovery-token-ca-cert-hash sha256:f3d6c8f73418838400e5c2fb8db13af009d33f013b17f92ec31d25badb7ca97f
 ```
-# Step 9: Deploy application on cluster
+# Step 9: Deploy application on cluster(Optional - only for the testing)
 **Example with Nginx**
 > `nginx-deployment.yaml`
 ```
