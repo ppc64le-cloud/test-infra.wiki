@@ -13,18 +13,18 @@ sudo yum -y update && sudo systemctl reboot
 >(To be done on all servers)
 * Add Kubernetes repository for CentOS
 ```
-sudo tee /etc/yum.repos.d/kubernetes.repo<<EOF
+cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
-baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-ppc64le
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.29/rpm/
 enabled=1
 gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.29/rpm/repodata/repomd.xml.key
+exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
 EOF
 ```
 * Install the required packages
-> `sudo yum -y install epel-release git curl wget kubelet kubeadm kubectl --disableexcludes=Kubernetes`
+> `sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes`
 * Confirm installation by checking the version of kubectl
 > `$ kubectl version --client`
 
